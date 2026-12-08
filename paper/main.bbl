@@ -1,0 +1,51 @@
+\begin{thebibliography}{10}
+
+\bibitem{anning1945integral}
+Norman~H. Anning and Paul Erd{\H{o}}s.
+\newblock Integral distances.
+\newblock {\em Bulletin of the American Mathematical Society}, 51(8):598--600, 1945.
+
+\bibitem{corvaja2024rational}
+Pietro Corvaja, Amos Turchet, and Umberto Zannier.
+\newblock On the {E}rd{\H{o}}s--{U}lam problem and rational distance sets, 2024.
+
+\bibitem{greenfeld2024integer}
+Rachel Greenfeld, Marina Iliopoulou, and Sarah Peluse.
+\newblock On integer distance sets, 2024.
+
+\bibitem{huff1948diophantine}
+Gerald~B. Huff.
+\newblock Diophantine problems in geometry and elliptic ternary forms.
+\newblock {\em Duke Mathematical Journal}, 15(2):443--453, 1948.
+
+\bibitem{mahler1934uber}
+Kurt Mahler.
+\newblock {\"U}ber die rationalen {P}unkte auf {K}urven vom {G}eschlecht {E}ins.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik}, 170:168--178, 1934.
+
+\bibitem{pasten2017definability}
+Hector Pasten.
+\newblock Definability of {F}robenius orbits and a result on rational distance sets.
+\newblock {\em Monatshefte f{\"u}r Mathematik}, 182(1):99--126, 2017.
+
+\bibitem{shaffaf2018solution}
+Jafar Shaffaf.
+\newblock A solution of the {E}rd{\H{o}}s--{U}lam problem on rational distance sets assuming the {B}ombieri--{L}ang conjecture.
+\newblock {\em Discrete \& Computational Geometry}, 60(2):283--293, 2018.
+
+\bibitem{siegel1929einige}
+Carl~Ludwig Siegel.
+\newblock {\"U}ber einige {A}nwendungen diophantischer {A}pproximationen.
+\newblock {\em Abhandlungen der Preussischen Akademie der Wissenschaften, Phys.-Math. Klasse}, 1:1--70, 1929.
+
+\bibitem{solymosi2010rational}
+J{\'o}zsef Solymosi and Frank de~Zeeuw.
+\newblock On a question of {E}rd{\H{o}}s and {U}lam.
+\newblock {\em Discrete \& Computational Geometry}, 43(2):393--401, 2010.
+
+\bibitem{tao2014erdos}
+Terence Tao.
+\newblock The {E}rd{\H{o}}s--{U}lam problem, varieties of general type, and the {B}ombieri--{L}ang conjecture.
+\newblock \url{https://terrytao.wordpress.com/2014/12/20/}, 2014.
+
+\end{thebibliography}

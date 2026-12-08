@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A Sharp S-Integer Generalization of the Erdos-Anning Theorem and Unconditional Non-Split Rigidity on Distance Surfaces},
+  pdfauthor={Josh Roberts}
+}
+\usepackage[expansion=false]{microtype}
+\usepackage{enumitem}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\cpath}[1]{\texttt{\detokenize{#1}}}
+
+\title{\textbf{A Sharp $S$-Integer Generalization of the Erd\H{o}s--Anning Theorem\\and Unconditional Non-Split Rigidity on Distance Surfaces}}
+\author{Josh Roberts}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Erd\H{o}s--Ulam problem asks whether the Euclidean plane contains a dense subset with all pairwise distances rational. Conditional negative answers follow from the Bombieri--Lang or $abc$ conjectures, while unconditionally Anning and Erd\H{o}s (1945) proved that every infinite integer-distance set is collinear and Solymosi and de Zeeuw (2010) showed that lines and circles are the only irreducible curves containing infinitely many points of a rational-distance set. Identifying a non-collinear rational-distance set of squarefree area characteristic $k \ge 1$ inside $K = \Q(\sqrt{-k})$, we exploit the Galois obstruction at the circular points at infinity $I, J = [1 : \pm\sqrt{-k} : 0]$ for primes that do not split in $K$ to establish four unconditional theorems:
+(1)~an elementary multi-anchor finiteness theorem for $N = 2^{r+1}+1$ non-collinear anchors (or $2^r + 2$ in strong general position) allowing infinitely many varying non-split primes and arbitrary prime powers with $\omega(\den(d_1)) \le r$, with an explicit computable cardinality bound;
+(2)~a sharp $\Z_S$-integer Erd\H{o}s--Anning dichotomy: if no $p \in S$ splits in $K$, every infinite $\Z_S$-distance set lies on a line plus at most $2$ points ($k=1$) or $1$ point ($k>1$), both attained, whereas if any $p \in S$ splits in $K$, there exists a $\Z[1/p]$-distance set dense on a circle;
+(3)~exact circle rigidity over $\Z_S$ for \emph{every} finite $S$ (split or non-split): an infinite $\Z_S$-distance set meeting a circle $C$ infinitely often satisfies $X \subset C \cup \{O\}$ ($k=1$) or $X \subset C$ ($k>1$); and
+(4)~complete exact $\Z[x,y]$ determinations on four concrete general-type distance surfaces across infinitely many non-split primes.
+
+\medskip
+\noindent\textbf{MSC 2020:} 11D45, 52C10, 11G05.
+\end{abstract}
+
+\section{Introduction}
+
+The Erd\H{o}s--Ulam problem asks whether there exists a dense subset $S \subset \R^2$ whose pairwise Euclidean distances are all rational. Assuming the Bombieri--Lang conjecture, Tao~\cite{tao2014erdos} and Shaffaf~\cite{shaffaf2018solution} proved that all but finitely many points of any infinite rational-distance set lie on a single line or circle; Pasten~\cite{pasten2017definability} derived a negative answer from the $abc$ conjecture. Unconditionally, Anning and Erd\H{o}s~\cite{anning1945integral} proved that every infinite \emph{integer}-distance set is collinear, Solymosi and de Zeeuw~\cite{solymosi2010rational} proved via Faltings's theorem that lines and circles are the only irreducible algebraic curves containing infinitely many points of a rational-distance set, Greenfeld, Iliopoulou, and Peluse~\cite{greenfeld2024integer} gave polylogarithmic upper bounds for integer-distance sets of diameter $N$ off a line or circle, and Corvaja, Turchet, and Zannier~\cite{corvaja2024rational} characterized density for three anchors while emphasizing that $r \ge 4$ anchors yield simply connected surfaces of general type where non-Zariski-density remains open.
+
+Every non-collinear rational-distance set $X \subset \R^2$ determines a unique squarefree integer $k \ge 1$ (its \emph{characteristic}) such that every non-degenerate triangle in $X$ has area in $\Q_{>0}\sqrt{k}$, and embeds isometrically into $\Q \times \Q\sqrt{k} \cong K = \Q(\sqrt{-k})$ via $(x, \tilde{y}\sqrt{k}) \mapsto z = x + \tilde{y}\sqrt{-k}$ with $|P - Q|^2 = N_{K/\Q}(z_P - z_Q)$. Geometrically, a sequence of rational-distance points can escape hyperbola rigidity at infinity only by approaching the circular points at infinity $I, J = [1 : \pm\sqrt{-k} : 0] \in \mathbb{P}^2(\bar{\Q}_p)$. Whenever a prime $p$ \emph{does not split} in $K$, $I$ and $J$ are not $\Q_p$-rational; Galois conjugation locks $v_{\mathfrak{p}}(z_P) = v_{\bar{\mathfrak{p}}}(\bar{z}_P)$ and forces pairwise distance ratios to converge $p$-adically to $\pm 1$, collapsing multi-anchor general-type surfaces to finite intersections of hyperbolas via pigeonhole sign-bucketing.
+
+\section{The Elementary \texorpdfstring{$p$}{p}-adic Lemma and Multi-Anchor Non-Split Finiteness}
+
+Fix a squarefree integer $k \ge 1$ and anchors $A_1, \dots, A_N \in \Q \times \Q\sqrt{k}$ with $A_i = (x_i, \tilde{y}_i\sqrt{k})$. A prime $p$ \emph{does not split} in $K = \Q(\sqrt{-k})$ iff $\left(\frac{-k}{p}\right) \neq +1$ for odd $p$, or $k \not\equiv 7 \pmod 8$ for $p = 2$. Set $c_{\mathrm{anch}}(p) := \max_{1 \le i \le N} \max(0, -v_p(x_i), -v_p(\tilde{y}_i))$, and set $C_0(p) := 0$ if $p \nmid 2k$ and $c_{\mathrm{anch}}(p) = 0$, and $C_0(p) := c_{\mathrm{anch}}(p) + 3$ otherwise.
+
+\begin{lemma}[Elementary $p$-adic Non-Split Lemma]
+\label{lem:padic}
+Let $p$ be a prime that does not split in $\Q(\sqrt{-k})$, and let $P = (x, \tilde{y}\sqrt{k}) \in \Q \times \Q\sqrt{k}$ satisfy $d_i := |P - A_i| \in \Q_{>0}$ for $i = 1, \dots, N$ and $m := -\min(v_p(x), v_p(\tilde{y})) > C_0(p)$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+  \item Setting $u = p^m x,\, v = p^m \tilde{y} \in \Z_p$ (so $\min(v_p(u), v_p(v)) = 0$) and $w = u^2 + k v^2$, we have $v_p(w) = 2e$ with $e = 0$ in all cases except possibly $e = 1$ when $p = 2$, $k \equiv 3 \pmod 8$, and $u, v$ are both odd.
+  \item Setting $M := m - e \ge 1$, we have $v_p(p^M d_i) = 0$ (hence $v_p(d_i) = -M \le -1$ and $p \mid \den(d_i)$ for every $i = 1, \dots, N$).
+  \item There exist signs $\varepsilon_p(P, A_i) \in \{+1, -1\}$ (defined by $p^M d_i \equiv \varepsilon_p r \pmod p$ for odd $p$ with $r^2 \equiv w \pmod p$, or $2^M d_i \equiv \varepsilon_2 \pmod 4$ for $p = 2$) such that whenever $\varepsilon_p(P, A_i) = \varepsilon_p(P, A_j)$,
+  \[
+    v_p(d_i - d_j) \;\ge\; -c_{\mathrm{anch}}(p) - v_p(2) \;\ge\; -C_0(p).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $p$ is non-split, $w = u^2 + k v^2 \in \Z_p$ has $v_p(w) \in \{0, 1, 2\}$ (specifically $v_p(w) = 0$ if $p \nmid 2k$; $v_p(w) \in \{0, 1\}$ if $p \mid k$ is odd; and $v_2(w) \in \{0, 1, 2\}$ if $p = 2$, with $v_2(w) = 2$ only when $k \equiv 3 \pmod 8$ and $u, v$ are both odd). Because $p^{2m} d_i^2 = w - 2 p^m(u x_i + k v \tilde{y}_i) + p^{2m}|A_i|^2$ has even $p$-adic valuation and the perturbation terms have valuation $\ge m - c_{\mathrm{anch}}(p) > v_p(w)$, $v_p(w)$ must be even, giving (i) and (ii). For (iii), factoring
+\[
+  (p^M d_i - p^M d_j)(p^M d_i + p^M d_j) \;=\; p^{2M-m}\!\bigl(-2(u(x_i - x_j) + k v(\tilde{y}_i - \tilde{y}_j)) + p^m(|A_i|^2 - |A_j|^2)\bigr)
+\]
+gives $v_p(\mathrm{RHS}) \ge M - c_{\mathrm{anch}}(p)$ across all non-split regimes (since $2M - m + v_p(2) = M - e + v_p(2) \ge M$). When $\varepsilon_p(P, A_i) = \varepsilon_p(P, A_j)$, $v_p(p^M d_i + p^M d_j) = v_p(2)$, yielding $v_p(p^M(d_i - d_j)) \ge M - c_{\mathrm{anch}}(p) - v_p(2)$, and dividing by $p^M$ completes the proof.
+\end{proof}
+
+\begin{theorem}[Master Multi-Anchor Non-Split Finiteness Theorem]
+\label{thm:master}
+Fix a squarefree integer $k \ge 1$ and an integer $r \ge 0$. Let $A_1, \dots, A_N \in \Q \times \Q\sqrt{k}$ be $N$ anchors (not necessarily at rational mutual distances) such that either:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+  \item $N = 2^{r+1} + 1$ with no $3$ anchors collinear; or
+  \item ($r \ge 1$) $N = 2^r + 2$ in \emph{strong general position} (no $3$ collinear, no two perpendicular bisectors coincide, and no line $A_i A_j$ equals the perpendicular bisector of an opposite pair $A_u A_v$).
+\end{enumerate}
+Let $\cX(A_1, \dots, A_N; r)$ be the set of all $P \in \R^2$ such that: (1)~$d_i := |P - A_i| \in \Q$ for all $1 \le i \le N$; (2)~no prime $p$ splitting in $\Q(\sqrt{-k})$ divides $\den(d_1)\den(d_2)\den(d_3)$; and (3)~$\omega(\den(d_1)) \le r$ (allowing infinitely many varying non-split primes and unbounded prime powers). Then $\cX(A_1, \dots, A_N; r)$ is \emph{finite}; in case~(a),
+\[
+  |\cX(A_1, \dots, A_N; r)| \;\le\; 4\binom{2^{r+1} + 1}{3}(2 M_0 D + 1)^2,
+\]
+where $D = \max_{i,j}|A_i A_j|$ and $M_0 = \prod_{p \in \mathcal{P}_{\mathrm{anch}}} p^{C_0(p)}$ depends solely on $k$ and $A_1, \dots, A_N$.
+\end{theorem}
+
+\begin{proof}
+Shift $A_1 = (0, 0)$ (updating $c_{\mathrm{anch}}$ accordingly) and pick two non-collinear anchors $A_2, A_3$. Solving the linear system $2(x_i x + k \tilde{y}_i \tilde{y}) = d_1^2 - d_i^2 + |A_i|^2$ ($i = 2, 3$) by Cramer's rule with determinant $\Delta_{23} = 4k(x_2\tilde{y}_3 - x_3\tilde{y}_2) \neq 0$ shows that for every prime $p$ with $m_p(P) := -\min(v_p(x), v_p(\tilde{y})) > C_0'(p)$ (enlarging $C_0'(p) \ge C_0(p)$ at the finitely many primes dividing $\Delta_{23}$ or anchor denominators), $p$ must divide $\den(d_1)\den(d_2)\den(d_3)$, so $p$ is non-split by~(2). Lemma~\ref{lem:padic}(ii) then forces $p \mid \den(d_1)$, so the pole set $T(P) := \{p : m_p(P) > C_0'(p)\}$ has cardinality $|T(P)| \le \omega(\den(d_1)) \le r$.
+
+For every prime $p \notin T(P)$, $m_p(P) \le C_0'(p)$ immediately bounds $v_p(d_i - d_j) \ge -C_0'(p)$ for all $i, j$. Mapping each anchor $A_i$ to its sign vector $(\varepsilon_p(P, A_i))_{p \in T(P)} \in \{\pm 1\}^{T(P)}$ partitions $N$ anchors into at most $2^r$ buckets. In case~(a), pigeonhole yields three anchors $(A_a, A_b, A_c)$ in the same bucket; in case~(b), either three anchors share a bucket or two disjoint pairs share two buckets. In every case, Lemma~\ref{lem:padic}(iii) forces the two distance differences $d_a - d_b$ and $d_u - d_v$ to lie in $\frac{1}{M_0}\Z \cap [-D, D]$ (by the triangle inequality). By the non-collinearity / strong-general-position hypothesis, the two resulting (possibly degenerate) conics share no common irreducible component, hence intersect in at most $4$ points by B\'ezout's theorem. Summing over all $\binom{N}{3}$ triples and $(2 M_0 D + 1)^2$ parameter pairs yields the bound.
+\end{proof}
+
+\begin{corollary}
+Any dense rational-distance set $S \subset \R^2$ of characteristic $k$ must either have $\sup_{P,Q \in S} \omega(\den(|P - Q|)) = \infty$, or have primes splitting in $\Q(\sqrt{-k})$ divide distance denominators infinitely often.
+\end{corollary}
+
+\section{Sharp \texorpdfstring{$\Z_S$}{Z\_S} Erd\H{o}s--Anning Dichotomy and Exact Circle Rigidity}
+
+For a finite set of primes $S$, write $\Z_S := \Z[1/p : p \in S]$.
+
+\begin{theorem}[Sharp $\Z_S$ Erd\H{o}s--Anning Dichotomy]
+\label{thm:zs-dichotomy}
+Let $S$ be a finite set of primes and $X \subset \R^2$ an infinite non-collinear $\Z_S$-distance set of squarefree characteristic $k \ge 1$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Non-Split Rigidity:} If no $p \in S$ splits in $\Q(\sqrt{-k})$, there exists a unique line $L \subset \R^2$ such that $|X \setminus L| \le 2$ if $k = 1$ (and if $|X \setminus L| = 2$, the two off-line points are mirror reflections across $L$) and $|X \setminus L| \le 1$ if $k > 1$. Moreover, if $|S| = 1$, then $X$ is closed and discrete in $\R^2$ and the proof is completely elementary.
+  \item \emph{Line Sharpness:} For every nonempty finite $S$, Line$+2$ ($k = 1$) and Line$+1$ ($k > 1$) are achieved (with $X \cap L$ dense in $L$ iff $|S| \ge 2$).
+  \item \emph{Split-Prime Converse (Dense on a Circle):} Whenever at least one $p \in S$ splits in $\Q(\sqrt{-k})$, there exists an infinite $\Z[1/p]$-distance set of characteristic $k$ that is dense on a circle of radius $1/\sqrt{k}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), if no line contains infinitely many points of $X$, we greedily choose $2^{|S|+1} + 1$ points of $X$ with no $3$ collinear; Theorem~\ref{thm:master} then forces $X$ to be finite, a contradiction. Hence some line $L$ contains infinitely many points of $X$. Rotate $L$ to the $x$-axis; if $Q_1 = (a_1, b_1), Q_2 = (a_2, b_2) \in X \setminus L$ are neither identical nor mirror reflections ($Q_1 \neq \bar{Q}_2$), then every $P = (x, 0) \in X \cap L$ gives an $S'$-integral point on the smooth genus-$1$ curve $y^2 = ((x - a_1)^2 + b_1^2)((x - a_2)^2 + b_2^2)$ (whose exact quartic discriminant $16 b_1^2 b_2^2((a_1-a_2)^2+(b_1-b_2)^2)^2((a_1-a_2)^2+(b_1+b_2)^2)^2 \neq 0$ is verified symbolically in \cpath{verify/verify.py}), contradicting Siegel--Mahler~\cite{siegel1929einige,mahler1934uber}. If $Q_2 = \bar{Q}_1$, then $2|b_1| = |Q_1 - Q_2| \in \Q_{>0}$ forces $b_1 \in \Q_{>0}$ and hence $k = 1$. When $|S| = 1$, $\Z[1/p]$ distances from $Q_1 \notin L$ have bounded $p$-adic valuations on bounded balls $B(0, R)$ because $p$ does not split in $\Q(\sqrt{-k})$, giving discreteness elementarily.
+
+For (ii), take $Q_\pm = (0, \pm 1)$ and $x_u = (u - u^{-1})/2$ ($u \in \Z_S^\times$) for $k = 1$, and $Q = (0, 2\sqrt{k})$ and $x_u = u - k u^{-1}$ ($u \in \Z_S^\times$) for $k > 1$. For (iii), factor $p\cO_K = \mathfrak{p}\bar{\mathfrak{p}}$, let $\mathfrak{p}^{h_K} = (\pi)$ where $h_K$ is the class number of $K$, set $\tilde{\pi} = \pi^3$ if $k \equiv 3 \pmod 8$ and $p$ is odd (so $\tilde{\pi} \in \Z[\sqrt{-k}]$, clearing any factor of $2$) and $\tilde{\pi} = \pi$ otherwise, set $u = \tilde{\pi}^2 / N_{K/\Q}(\tilde{\pi})$, and define $P_n = \frac{1}{\sqrt{k}} u^{2n}$ ($n \in \Z$). Since $u$ is not a root of unity, $\{P_n\}$ is dense on the circle $|z| = 1/\sqrt{k}$ with all pairwise distances in $\Z[1/p]$ (because $|u^{2n} - u^{2m}|/\sqrt{k} = 2|\operatorname{Im}(u^{n-m})|/\sqrt{k} \in \Z[1/p]$).
+\end{proof}
+
+\begin{theorem}[Exact Circle Rigidity over $\Z_S$ for All Finite $S$]
+\label{thm:circle}
+Let $S$ be \emph{any} finite set of primes (split or non-split), and let $X \subset \R^2$ be a $\Z_S$-distance set of characteristic $k \ge 1$. If a circle $C$ with center $O$ contains infinitely many points of $X$, then $X \subset C \cup \{O\}$ when $k = 1$, and $X \subset C$ when $k > 1$. Both bounds are sharp.
+\end{theorem}
+
+\begin{proof}
+Fixing three points of $X \cap C$ places every $z_P \in \cO_{K, S'}$ for a finite set of places $S'$ of $K = \Q(\sqrt{-k})$. Translating the circumcenter $z_O \in K$ to the origin ($Z_P = z_P - z_O$, $w = z_Q - z_O$ for any $Q \in X \setminus (C \cup \{O\})$), the circle equation $Z_P \bar{Z}_P = R^2$ converts $d_P^2 = (Z_P - w)(\bar{Z}_P - \bar{w})$ into
+\[
+  Y_P^2 \;=\; Z_P(Z_P - w)(R^2 - \bar{w} Z_P), \qquad Y_P := Z_P d_P \in \cO_{K, S'}.
+\]
+Its cubic discriminant equals $R^4 w^2(R^2 - |w|^2)^2 \neq 0$ (since $w \neq 0$ and $|w|^2 \neq R^2$), so Siegel's theorem on $S'$-integral points on elliptic curves forces $X \cap C$ to be finite, a contradiction. Finally, $O \in X \implies R \in \Q_{>0} \implies \operatorname{Area}(P_0 P_1 P_2) = |P_0 P_1||P_1 P_2||P_2 P_0|/(4R) \in \Q_{>0} \implies k = 1$. Sharpness is witnessed by $\{(0,0)\} \cup \{((3+4i)/5)^{2n}\}$ ($k=1, S=\{5\}$) and $\{(-3+\sqrt{-7})^{2n}/(4^{2n}\sqrt{7})\}$ ($k=7, S=\{2\}$).
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:circle} contrasts sharply with $\Q$, where circle inversion of Huff's~\cite{huff1948diophantine} line$+4$ configuration yields infinite rational-distance circles with up to four points outside $C \cup \{O\}$.
+\end{remark}
+
+\section{Exact Determinations on Concrete General-Type Distance Surfaces}
+
+For any lattice anchor set $A \subset \Z^2$ containing the unit frame $(0,0), (1,0), (0,1)$, the $2$-adic threshold sharpens rigorously to $M_0 = 2$ ($B_2 = 1$, and $m \ge 2 \implies v_2(d_i - d_j) \ge 0$). Running an exact $\Z[x, y]$ resultant and conic-intersection solver (with explicit handling of $\deg_y = 0$ and $\operatorname{lc}_y(x) = 0$) in \cpath{verify/verify.py} yields the complete exact determinations in Table~\ref{tab:surfaces}.
+
+\begin{table}[!ht]
+\centering
+\caption{Complete exact determinations of $\cX(A; r)$ across all non-split primes ($p \in \{2\} \cup \{4m+3\}$) and arbitrary prime powers via Theorem~\ref{thm:master}(b) with $M_0 = 2$.}
+\label{tab:surfaces}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c r l@{}}
+\toprule
+Anchor Set $A \subset \Z^2$ (Strong GP) & $r$ & Conic Pairs & Complete Exact Set $\cX(A; r)$ \\
+\midrule
+$B_4 = \{(0,0),(1,0),(0,1),(2,5)\}$ & $1$ & $201$ & $\emptyset$ ($0$ points; $3$ raw $\Q$-pts filtered) \\
+$A_4 = \{(0,0),(1,0),(0,1),(2,3)\}$ & $1$ & $141$ & $\{(3/4, 0),\; (0, -3/4)\}$ \\
+$D_4 = \{(0,0),(1,0),(0,1),(3,5)\}$ & $1$ & $216$ & $\{(-3/4, 0),\; (15/8, 0)\}$ \\
+$A_6 = \{(0,0),(1,0),(0,1),(-1,1),(1,-2),(2,-3)\}$ & $2$ & $1{,}869$ & $\emptyset$ ($0$ raw $\Q$-intersections) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Explicit Boundaries, Reproducibility, and AI-Assistance Disclosure}
+
+\paragraph{Explicit Boundary.}
+The full Erd\H{o}s--Ulam problem remains open: the remaining barrier is primes splitting in $\Q(\sqrt{-k})$, where the circular points at infinity $I, J$ become $\Q_p$-rational and allow asymmetric $p$-adic poles (as realized on dense $\Z[1/p]$-circles in Theorem~\ref{thm:zs-dichotomy}(iii)). Ruling out Zariski-dense rational points off lines and circles on $4$-anchor general-type surfaces remains open without Bombieri--Lang.
+
+\paragraph{Reproducibility.}
+The verification repository is at \url{https://github.com/jrobert1430-cyber/erdos-ulam-non-split-rigidity}. Running \code{python3 verify/verify.py} (Python~3 + SymPy, zero floating-point arithmetic, runtime $\approx 4.2$\,s) verifies all six suites: (1)~3-anchor Cramer formulas, unit-frame $B_2 = 1$, and circle inversion; (2)~exhaustive mod-$8$ ($p=2$), $45$ odd-inert $(p, k)$ mod-$p$ checks, and $21$ high-valuation stress tests for Lemma~\ref{lem:padic}; (3)~exact cubic and quartic discriminants for Theorems~\ref{thm:zs-dichotomy} and~\ref{thm:circle}; (4)~six split-prime dense-circle constructions (including $h_K = 2, 3$ and cube-lifting) and six non-split Line$+2$/Line$+1$ constructions; and (5)--(6)~all four complete exact determinations in Table~\ref{tab:surfaces}.
+
+\paragraph{AI-Assistance Disclosure.}
+In preparing this research note and exact verification suite, the author used custom locally trained reasoning models and an automated verification harness developed by the author, alongside general-purpose large language model assistants (Gemini and Claude), to assist with literature cross-checking, algebraic proof structuring, and SymPy verification engineering. Every symbolic identity, mod-$p$ check, sharpness construction, and exact conic-intersection determination is deterministically reproduced by \cpath{verify/verify.py}; no LLM or external service is required to check any result.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

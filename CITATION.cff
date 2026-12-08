@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "A Sharp S-Integer Generalization of the Erdos-Anning Theorem and Unconditional Non-Split Rigidity on Distance Surfaces"
+message: "If you use this manuscript or exact verification suite, please cite it using this metadata."
+type: software
+authors:
+  - family-names: Roberts
+    given-names: Josh
+date-released: "2026-12-07"
+repository-code: "https://github.com/jrobert1430-cyber/erdos-ulam-non-split-rigidity"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - Erdos-Ulam problem
+  - Erdos-Anning theorem
+  - rational distance sets
+  - S-integers
+  - non-split primes
+  - distance surfaces
+abstract: >-
+  Short manuscript and zero-float Python/SymPy verification suite establishing
+  four unconditional theorems on the Erdos-Ulam problem via the Galois
+  obstruction at the circular points at infinity for non-split primes in
+  Q(sqrt(-k)): (1) an elementary multi-anchor finiteness theorem for N = 2^(r+1)+1
+  anchors allowing infinitely many varying non-split primes with omega(den(d1)) <= r;
+  (2) a sharp Z_S Erdos-Anning dichotomy separating non-split Line+2/Line+1
+  rigidity from split-prime dense-circle constructions; (3) exact circle rigidity
+  over Z_S for every finite S (X subset C u {O} for k=1, X subset C for k>1); and
+  (4) complete exact Z[x,y] determinations on four concrete general-type distance
+  surfaces.
