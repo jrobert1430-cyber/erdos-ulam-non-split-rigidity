@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erdős–Ulam Non-Split Rigidity &amp; Sharp ℤ_S Dichotomy</title>
+  <meta name="description" content="Unconditional S-integer Erdős–Anning dichotomy, elementary multi-anchor non-split finiteness, exact circle rigidity, and exact Z[x,y] distance-surface determinations verified deterministically in zero-float SymPy.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --ok: #4ade80;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.55rem, 3.4vw, 2.2rem);
+      line-height: 1.22;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    p, li { color: var(--text); }
+    .lead {
+      font-size: 1.04rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat .v { font-size: 1.4rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+    .stat .v.bad { color: var(--danger); }
+    .stat .v.good { color: var(--ok); }
+    .stat .v.cyan { color: var(--accent); }
+    .stat .v.violet { color: var(--violet); }
+    .stat .s { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    figure {
+      margin: 26px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 10px; padding: 0 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.92rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #172033; color: #cbd5e1; font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+    .pill-bad { color: var(--danger); font-weight: 600; }
+    .pill-good { color: var(--ok); font-weight: 600; }
+    .pill-cyan { color: var(--accent); font-weight: 600; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    .btn:hover { background: #263449; text-decoration: none; }
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">MSC 2020: 11D45, 52C10, 11G05 · Unconditional Distance-Surface Rigidity</div>
+  <h1>A Sharp ℤ<sub>S</sub> Erdős–Anning Theorem &amp; Non-Split Rigidity on Distance Surfaces</h1>
+  <p class="lead">Galois obstruction at the circular points at infinity <code>I, J = [1 : ±√(-k) : 0]</code> yields four unconditional theorems and zero-float SymPy surface determinations.</p>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/jrobert1430-cyber/erdos-ulam-non-split-rigidity">GitHub Repository</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/erdos-ulam-non-split-rigidity/blob/main/paper/main.pdf">Manuscript PDF</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/erdos-ulam-non-split-rigidity/blob/main/paper/main.tex">LaTeX Source</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/erdos-ulam-non-split-rigidity/blob/main/verify/verify.py">verify/verify.py</a>
+  </div>
+
+  <div class="callout">
+    <strong>Plain-English Bottom Line:</strong> Every non-collinear rational-distance set of squarefree area characteristic <code>k ≥ 1</code> embeds isometrically into <code>K = ℚ(√(-k))</code>. Whenever a prime <code>p</code> <em>does not split</em> in <code>K</code>, the circular points at infinity <code>I, J</code> fail to be <code>ℚ_p</code>-rational, locking <code>p</code>-adic distance ratios to <code>±1</code> and collapsing multi-anchor general-type distance surfaces to finite intersections of hyperbolas—even with infinitely many varying non-split primes and unbounded prime powers.
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Theorem 2.2 Anchor Threshold</div>
+      <div class="v cyan">2<sup>r+1</sup> + 1</div>
+      <div class="s">or 2<sup>r</sup> + 2 in strong GP (r ≥ 1)</div>
+    </div>
+    <div class="stat">
+      <div class="k">Theorem 3.1 Non-Split Line Bound</div>
+      <div class="v good">Line + 2 / + 1</div>
+      <div class="s">|X \ L| ≤ 2 (k=1) · ≤ 1 (k&gt;1), both sharp</div>
+    </div>
+    <div class="stat">
+      <div class="k">Theorem 3.2 Circle Rigidity</div>
+      <div class="v violet">C ∪ {O} / C</div>
+      <div class="s">Holds for ALL finite S (split or non-split)</div>
+    </div>
+    <div class="stat">
+      <div class="k">Exact SymPy Verification</div>
+      <div class="v good">6 / 6 Suites</div>
+      <div class="s">2,427 conic pairs · 0 floats · ~5.0 s</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="overview.svg" alt="Overview of Theorem 2.2 multi-anchor finiteness, Theorems 3.1 and 3.2 Z_S dichotomy and circle rigidity, and Section 4 exact Z[x,y] surfaces">
+    <figcaption><strong>Left:</strong> Elementary three-step <code>p</code>-adic sign-bucketing mechanism for Theorem 2.2. <strong>Center:</strong> Exact split vs. non-split phase transition in Theorem 3.1 and universal finite-<code>S</code> circle rigidity in Theorem 3.2. <strong>Right:</strong> Complete exact <code>ℤ[x,y]</code> determinations on four general-type surfaces (<code>B₄, A₄, D₄, A₆</code>).</figcaption>
+  </figure>
+
+  <h2>1. Four Unconditional Theorems</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Result</th>
+        <th>Hypothesis</th>
+        <th>Conclusion &amp; Sharpness</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lemma 2.1</strong><br><span style="color:var(--muted);font-size:0.84em">Elementary p-adic Non-Split Lemma</span></td>
+        <td><code>p</code> non-split in <code>ℚ(√(-k))</code>, <code>m &gt; C₀(p)</code></td>
+        <td><code>v_p(u² + kv²) = 2e ∈ {0,2}</code>; same sign <code>ε_p</code> implies <code>v_p(d_i - d_j) ≥ -C₀(p)</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Theorem 2.2</strong><br><span style="color:var(--muted);font-size:0.84em">Master Multi-Anchor Finiteness</span></td>
+        <td><code>N = 2^(r+1)+1</code> anchors (no 3 collinear) or <code>2^r+2</code> strong GP; no split prime in <code>den(d₁d₂d₃)</code>; <code>ω(den(d₁)) ≤ r</code></td>
+        <td class="pill-cyan"><code>|X| ≤ 4·C(2^(r+1)+1, 3)·(2M₀D + 1)²</code>; allows infinitely many varying non-split primes &amp; unbounded powers.</td>
+      </tr>
+      <tr>
+        <td><strong>Theorem 3.1</strong><br><span style="color:var(--muted);font-size:0.84em">Sharp ℤ_S Erdős–Anning Dichotomy</span></td>
+        <td>Infinite non-collinear <code>ℤ_S</code>-distance set, finite <code>S</code></td>
+        <td class="pill-good"><strong>Non-split S:</strong> <code>|X \ L| ≤ 2</code> (<code>k=1</code>) or <code>≤ 1</code> (<code>k&gt;1</code>), sharp &amp; elementary for <code>|S|=1</code>. <span class="pill-bad"><strong>Split ∃p∈S:</strong></span> dense <code>ℤ[1/p]</code>-circle of radius <code>1/√k</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Theorem 3.2</strong><br><span style="color:var(--muted);font-size:0.84em">Exact Circle Rigidity over ℤ_S</span></td>
+        <td><em>Any</em> finite <code>S</code> (split or non-split); <code>|X ∩ C| = ∞</code></td>
+        <td class="pill-good"><code>X ⊂ C ∪ {O}</code> (<code>k=1</code>) or <code>X ⊂ C</code> (<code>k&gt;1</code>), sharp; contrasts with <code>ℚ</code> (Huff: up to 4 points off <code>C ∪ {O}</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Exact Determinations on Concrete General-Type Surfaces (Section 4)</h2>
+  <p>For any lattice anchor set <code>A ⊂ ℤ²</code> in strong general position containing the unit frame <code>(0,0), (1,0), (0,1)</code>, the <code>2</code>-adic threshold sharpens rigorously to <code>M₀ = 2</code>. The exact <code>ℤ[x,y]</code> resultant and conic-intersection solver in <code>verify/verify.py</code> yields complete determinations across all non-split primes <code>p ∈ {2} ∪ {4m+3}</code> and arbitrary prime powers:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Surface &amp; Anchor Set <code>A ⊂ ℤ²</code></th>
+        <th class="num"><code>r</code></th>
+        <th class="num">Conic Pairs</th>
+        <th>Complete Exact Set <code>X(A; r)</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>B₄ = {(0,0), (1,0), (0,1), (2,5)}</code></td>
+        <td class="num">1</td>
+        <td class="num">201</td>
+        <td class="pill-cyan"><code>∅</code> (0 points; 3 raw ℚ-pts filtered)</td>
+      </tr>
+      <tr>
+        <td><code>A₄ = {(0,0), (1,0), (0,1), (2,3)}</code></td>
+        <td class="num">1</td>
+        <td class="num">141</td>
+        <td class="pill-good"><code>{(3/4, 0), (0, -3/4)}</code></td>
+      </tr>
+      <tr>
+        <td><code>D₄ = {(0,0), (1,0), (0,1), (3,5)}</code></td>
+        <td class="num">1</td>
+        <td class="num">216</td>
+        <td class="pill-good"><code>{(-3/4, 0), (15/8, 0)}</code> (3 raw ℚ-pts)</td>
+      </tr>
+      <tr>
+        <td><code>A₆ = {(0,0), (1,0), (0,1), (-1,1), (1,-2), (2,-3)}</code></td>
+        <td class="num">2</td>
+        <td class="num">1,869</td>
+        <td class="pill-cyan"><code>∅</code> (0 raw ℚ-intersections)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Assumptions, Verification &amp; How to Challenge / Reproduce</h2>
+  <ul>
+    <li><strong>Remaining Open Boundary:</strong> Primes splitting in <code>ℚ(√(-k))</code> render <code>I, J</code> <code>ℚ_p</code>-rational and permit asymmetric <code>p</code>-adic poles (realized by dense <code>ℤ[1/p]</code>-circles in Theorem 3.1(iii)). Ruling out Zariski-dense rational points off lines and circles on <code>4</code>-anchor general-type surfaces unconditionally without Bombieri–Lang remains open.</li>
+    <li><strong>Proof Ingredients:</strong> Theorem 2.2 and the <code>|S| = 1</code> discreteness statement in Theorem 3.1(i) are completely elementary. Theorems 3.1(i) (for <code>|S| ≥ 2</code>) and 3.2 use Siegel–Mahler on smooth genus-1 curves whose cubic and quartic discriminants are verified symbolically in Suite 3.</li>
+    <li><strong>Exhaustive Verification Scope (<code>verify/verify.py</code>):</strong>
+      <ul>
+        <li><strong>Suite 1:</strong> 3-anchor Cramer identities, unit-frame <code>B₂ = 1</code>, circle-inversion distance identity.</li>
+        <li><strong>Suite 2:</strong> Exhaustive <code>mod 8</code> check at <code>p = 2</code>, <code>45</code> odd-inert <code>(p, k)</code> pairs, and <code>21</code> high-valuation stress points across all 4 non-split regimes.</li>
+        <li><strong>Suite 3:</strong> Symbolic cubic discriminant <code>R⁴w²(R² - |w|²)²</code> and quartic discriminant verification.</li>
+        <li><strong>Suite 4:</strong> <code>6</code> split-prime dense-circle constructions (<code>11</code> pts, <code>55/55</code> pairs in <code>ℤ[1/p]</code>; <code>h_K = 1, 2, 3</code> and cube-lifting) and <code>6</code> non-split <code>Line+2</code>/<code>Line+1</code> constructions.</li>
+        <li><strong>Suites 5–6:</strong> Complete exact <code>ℤ[x,y]</code> conic-pair enumerations for <code>B₄, A₄, D₄</code> (<code>r=1</code>) and <code>A₆</code> (<code>r=2</code>) with explicit <code>deg_y = 0</code> and <code>lc_y(x) = 0</code> handling.</li>
+      </ul>
+    </li>
+    <li><strong>Falsification Hooks:</strong> Any candidate counterexample can be tested directly against <code>is_split_in_Q_sqrt_neg_k</code>, <code>exact_sqrt_frac</code>, and <code>solve_strong_gp_surface</code> in <code>verify/verify.py</code> using exact <code>fractions.Fraction</code> arithmetic.</li>
+  </ul>
+
+  <pre><code>python3 verify/verify.py
+# Or using uv without modifying your global environment:
+uv run --with sympy python3 verify/verify.py</code></pre>
+
+  <footer>
+    Author: Josh Roberts · Dual-licensed: code &amp; verification scripts under <strong>Apache-2.0</strong>, manuscript prose (<code>paper/</code>) under <strong>CC-BY-4.0</strong>. Every mathematical claim is deterministically checked by <code>verify/verify.py</code> (zero floats, no LLM or external service required).
+  </footer>
+</main>
+</body>
+</html>
